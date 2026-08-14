@@ -541,6 +541,8 @@
     }
 
     /* ══ Step 3 → 4 Celebrate ══ */
+    const SHEET_URL = "https://script.google.com/macros/s/AKfycbzQHVnGDkXim-W4ffmsaV5HjohcerDFqZQ3ja0Ip5p3Ak4PuQeiAAipjVDBafEDUm8b/exec";
+
     function celebrate() {
       const d  = document.getElementById('input-date').value;
       const t  = document.getElementById('input-time').value;
@@ -559,6 +561,14 @@
 
       showScreen('screen-celebrate');
       launchConfetti();
+
+      // 📊 Send Mickey's choices to Google Sheets
+      fetch(SHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: 'Mickey', food: selectedFood, date: d, time: t, venue: v })
+      }).catch(() => {}); // silent fail — celebration must go on!
     }
 
     /* ══ Confetti ══ */
